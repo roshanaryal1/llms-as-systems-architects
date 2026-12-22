@@ -1,10 +1,5 @@
 # `analysis/consensus/` — cross-response synthesis (RQ1)
 
-> **Correction, 23 November 2026.** Notes below call about 60% of the `meta-llama-4` references
-> "junk". The capture-day audit in [`analysis/citation-audit/`](../citation-audit/criteria.md) replaced that reading: of 86
-> references that could be traced, 2 did not support their claim and 13 were primary sources.
-> The original wording is kept as a record.
-
 **Status: synthesis complete.** Built from all 13 responses; the four-rater scoring and the
 `prompt-v2`/`v3` paraphrase runs have landed and are folded in. This section feeds the paper's
 consensus section and the author's build brief.

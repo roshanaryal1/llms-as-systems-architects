@@ -45,3 +45,13 @@ Rerun on 22 December 2026; the output matched the article.
 - The 39-axis coding, the author-derived score set and the web verdicts are human or LLM-assisted
   judgements. The files show each one, so it can be disputed.
 - Web pages change. The verdicts hold for the dates recorded with them.
+
+## Superseded notes
+
+These files are inputs to the hash-checked audit, so their wording is kept as it was. Where they
+differ from the article, the article is right.
+
+| File | Says | Replaced by |
+| --- | --- | --- |
+| `analysis/consensus/README.md`, `data/responses/README.md` | About 60% of the `meta-llama-4` references are junk | The capture-day audit of 23 November 2026: of 86 traceable references, 2 did not support their claim and 13 were primary sources |
+| `analysis/README.md` | 14 "fabrication" flags | 19 names, all real (Table 3) |
