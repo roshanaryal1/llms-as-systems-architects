@@ -8,84 +8,87 @@
 
 # Large Language Models as Systems Architects
 
-**A controlled comparison of how frontier LLMs design the same hard systems-architecture task.**
-Formerly `llm-architects` (renamed 2026-12-22; the old GitHub URL, printed in the published
-article, redirects here).
+Data, scoring and analysis code for the published paper: Aryal, R. (2026), *Cureus Journal of
+Computer Science* 3, es44389-026-00392-5,
+[doi:10.7759/s44389-026-00392-5](https://doi.org/10.7759/s44389-026-00392-5). Archived at
+Zenodo, [10.5281/zenodo.22245991](https://doi.org/10.5281/zenodo.22245991).
 
-Around a dozen frontier AI systems are each given one identical, evidence-demanding prompt: *design a 24/7
-autonomous AI development-and-research workstation for a 32 GB Apple M6 Mac mini.* Every response
-is captured verbatim, scored against a written rubric, and cross-checked for fabricated tools,
-stale recommendations, hardware-constraint violations, and citation quality. The corpus feeds a
-research write-up and doubles as the design
-brief for the author's real build.
+## The question
 
-> **Status:** **published** in *Cureus Journal of Computer Science* 3: es44389-026-00392-5
-> (Springer Nature, article 21832) on 2026-11-25,
-> [doi:10.7759/s44389-026-00392-5](https://doi.org/10.7759/s44389-026-00392-5). Submitted
-> 2026-09-02; two pre-review revision rounds (2026-09-03 and 2026-09-04); reviewer re-review
-> completed 2026-09-13; editorial review completed 2026-10-17. Publication approval was deferred
-> twice: on 2026-11-16 for two editorial points (resubmitted 2026-11-18) and on 2026-11-21 for 15
-> scientific issues (resubmitted 2026-11-25). Approved and published 2026-11-25. Cite the article
-> for the findings and the Zenodo record below for the data and code. 13 responses / 11 systems captured (Claude Sonnet 5, Qwen 3.7 Plus, DeepSeek ×3
-> modes, Perplexity, Gemini 3.1 Pro, Kimi Instant, Mistral Large 3, GPT-5.6 Luna, Meta / Llama
-> 4, Grok 4, z.ai / GLM), plus `prompt-v2`/`v3` paraphrase runs for five of them; all
-> falsifiable sub-claims web-verified ([`analysis/verification/`](analysis/verification/)); four
-> independent rater score sets with agreement stats ([`analysis/scoring/`](analysis/scoring/));
-> consensus synthesis and reference architecture
-> ([`analysis/consensus/`](analysis/consensus/)); working draft in
-> [`paper/draft-v1.md`](paper/draft-v1.md), submitted version in
-> [`paper/submission/`](paper/submission/). Archived at Zenodo, concept DOI
-> [10.5281/zenodo.22245991](https://doi.org/10.5281/zenodo.22245991). See
-> [`CHANGELOG.md`](CHANGELOG.md) for the running log.
->
-> **This repository is the canonical project folder.** Everything lives here — prompt,
-> responses, matrix, analysis, tooling. Earlier loose working files in the parent directory were
-> superseded and archived out of the way; nothing outside this repo is authoritative.
+Most LLM tests have an answer key. Designing a system does not, yet many claims inside a design
+can be checked: does this tool exist, does this model fit in 32 GB, does the answer contradict
+itself? We gave eleven frontier LLM systems one identical prompt, *design a 24/7 autonomous AI
+workstation for a 32 GB Apple M6 Mac mini*, and checked the thirteen answers.
 
----
+## What we found
 
-## Why this exists
+1. **They agree on the shape, not the products.** Median agreement was 10 of 10 systems on
+   structural choices and 5 of 10 on named products. Agreement is not evidence of correctness.
+2. **The LLM grader was out of date.** It flagged 19 tools and models as hallucinated. None was
+   confirmed nonexistent: all 19 are real, many released or renamed after its training cutoff.
+3. **Many references do not mean good sources.** The answer with 99 URLs mostly cited pages that
+   support its claims, but only 13 of the 86 that could be traced to the capture day were
+   primary sources.
+4. **Chat mode changes the answer.** One system captured in three modes differed on six of nine
+   rubric dimensions with the same prompt.
 
-Closed benchmarks (SWE-bench, MMLU, …) measure LLMs on tasks with a known answer. Open-ended
-**architecture** — "given these constraints and goals, design the system" — is where these models
-are actually used by engineers, and it is barely measured. This repo treats one such task as a
-study instrument and asks:
+[`docs/evidence-map.md`](docs/evidence-map.md) links each table and figure to its data and script.
 
-| # | Question | How it is measured |
-|---|----------|--------------------|
-| RQ1 | Where do models **agree**? | Consensus matrix over 39 decision axes ([`data/decisions-matrix.csv`](data/decisions-matrix.csv)) |
-| RQ2 | How often do they **fabricate** tools, versions, or benchmark numbers? | Per-response hallucination audit in the `## Reviewer notes` of each capture file |
-| RQ3 | Do they respect the **hardware envelope** (32 GB, ~170 GB/s, one GPU)? | `analysis/scripts/memory_budget.py` + rubric dimension |
-| RQ4 | Are recommendations **current** (2026) or stale defaults? | Rubric "Recency" score, cross-checked vs Claude's sourced baseline |
-| RQ5 | When models cite sources, do the citations **resolve and support** the claim? | Rubric "Citation quality". Early finding: citation *count* is not a proxy — `meta-llama-4` has 99 refs, ~60% junk; `gpt-5` has ~20 solid inline attributions and 0 URLs |
-| RQ6 | Are responses **internally consistent**? | `internal_contradictions` row in the matrix |
+## Read this before citing
 
-Full method: [`docs/methodology.md`](docs/methodology.md). Rubric: [`docs/rubric.md`](docs/rubric.md).
+- One design task, thirteen answers, captured in August 2026. It does not rank models in general.
+- The study shows that a stale grader makes this error. It does not say how often.
+- Scores depend on the rater. Only a few answers keep their third of the ranking when the raters
+  change.
+- One of the four score sets was derived by the author; the other three come from LLMs. Claude
+  is the sourced baseline and answered from inside the tool used to build this repository, so it
+  is left out of the comparisons marked "non-anchor".
+- Web verification was done by hand and with tools on fixed dates. It can contain mistakes; the
+  evidence for every verdict is in the register so that it can be challenged.
 
-## Status and next steps
+More under [Known limitations](#known-limitations).
 
-Data collection and analysis are complete, and the article is published (see **Status** above).
+## Words used here
 
-| Item | State |
-|------|-------|
-| Data collection — 13 base responses / 11 systems + `v2`/`v3` paraphrases for five systems | done |
-| Falsifiable-claim verification ([`analysis/verification/`](analysis/verification/)) | done |
-| Four-rater scoring + inter-rater agreement ([`analysis/scoring/`](analysis/scoring/)) | done |
-| Consensus synthesis + reference architecture ([`analysis/consensus/`](analysis/consensus/)) | done |
-| Cureus submission + two deferral revisions | done |
-| Peer review | done |
-| Publication-approval deferral (2026-11-16): sentence fix + Table 4-6 casing | done; resubmitted 2026-11-18 |
-| Publication-approval deferral (2026-11-21): 15 scientific issues | done; resubmitted 2026-11-25 |
-| Editor approval and publication | done, 2026-11-25, [doi:10.7759/s44389-026-00392-5](https://doi.org/10.7759/s44389-026-00392-5) |
-| Follow-up study on evaluator staleness | separate repository, private until the study is submitted |
+| Word | Meaning |
+| --- | --- |
+| System | A product as captured, for example DeepSeek chat. There are 11. |
+| Response or capture | One verbatim answer. There are 13, because DeepSeek was captured in three modes. |
+| Mode | A setting inside one system, for example DeepThink. The shared base model is presumed, not confirmed. |
+| Anchor | Claude's sourced answer, used as the baseline. |
+| Paraphrase run | An answer to prompt v2 or v3, collected for five systems. |
 
-Contribution flow is one branch + PR per issue — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+## Reproduce the numbers
 
-The unchanged [published PDF](paper/published.pdf) is included for the
-[open science audit](analysis/audit/README.md). The root `osaudit.toml` traces
-the complete published article to recomputed results and source records.
-Run `osaudit` for static checks, or `osaudit results --inputs --rerun` to
-verify the input hashes and reproduce the evidence.
+Python 3.10 or newer, standard library only. No answer is scored again.
+
+```bash
+python3 analysis/scripts/consensus_split.py       # finding 1: 10 against 5 of 10
+python3 analysis/citation-audit/tally.py          # finding 3: the reference audit
+python3 analysis/scripts/agreement.py             # rater agreement
+python3 analysis/scripts/sensitivity.py           # thirds, intervals, memory (seeded)
+make validate                                     # shape of the decision matrix
+```
+
+[`analysis/audit/README.md`](analysis/audit/README.md) shows how to check every number in the
+unchanged [published PDF](paper/published.pdf) against the recomputed results.
+
+## Research questions and method
+
+| # | Question | Where the evidence is |
+| --- | --- | --- |
+| RQ1 | Where do systems agree? | 39 decision axes, [`data/decisions-matrix.csv`](data/decisions-matrix.csv) |
+| RQ2 | Do they invent tools, versions or numbers? | [`analysis/verification/`](analysis/verification/) |
+| RQ3 | Do they respect 32 GB and one GPU? | `analysis/scripts/memory_budget.py` and `sensitivity.py` |
+| RQ4 | Are the recommendations current? | Rubric dimension D2, [`analysis/scoring/`](analysis/scoring/) |
+| RQ5 | Do citations resolve and support the claim? | [`analysis/citation-audit/`](analysis/citation-audit/) |
+| RQ6 | Are answers consistent, and does the prompt wording matter? | The matrix, [`analysis/rq6-prompt-sensitivity.md`](analysis/rq6-prompt-sensitivity.md) |
+
+Method: [`docs/methodology.md`](docs/methodology.md). Rubric: [`docs/rubric.md`](docs/rubric.md).
+
+The repository was called `llm-architects` until 22 December 2026. That address, printed in the
+article, redirects here. Reviews, revisions and dates are in
+[`docs/publication-history.md`](docs/publication-history.md).
 
 ---
 
@@ -130,6 +133,8 @@ llms-as-systems-architects/
 │   ├── deep-research-methodology.md   How the verification pass was run
 │   ├── rubric.md                9-dimension scoring rubric (0/1/2 per dimension)
 │   ├── comparison-axes.md       The 39 axes used in decisions-matrix.csv, defined
+│   ├── evidence-map.md          Each table and figure in the paper: data, script, command
+│   ├── publication-history.md   Reviews, revisions and dates
 │   └── glossary.md              Terms used across responses (MoE, KV cache, worktree, …)
 │
 ├── reference/                   Non-study reference material
@@ -183,11 +188,11 @@ Short version (full version in [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
 ---
 
-## Known limitations (read before citing)
+## Known limitations
 
 - **One base prompt.** Paraphrase runs (`prompt-v2`/`v3`) were collected for five systems; they
   probe prompt-sensitivity but do not make the result robust to arbitrary rewordings.
-- **Rater subjectivity.** Scoring is four independent rater sets with inter-rater agreement
+- **Rater subjectivity.** Four rater sets, one of them derived by the author, with agreement
   statistics ([`analysis/scoring/`](analysis/scoring/)); the rubric constrains but does not
   eliminate judgement calls.
 - **Claude is not a blind peer.** It answered from inside the tool that built this repo, with live

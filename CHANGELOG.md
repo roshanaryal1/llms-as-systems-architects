@@ -5,6 +5,13 @@ All notable changes to the corpus and analysis. Format loosely follows
 
 ## [Unreleased]
 
+### Docs - 2026-12-22 - README leads with the findings
+- README opens with the question, findings, limits and how to reproduce them. The editorial
+  history moved to `docs/publication-history.md`. New `docs/evidence-map.md` links every table
+  and figure to its data and script.
+- Corrected: the README still said about 60% of one response's 99 references were poor, an early
+  impression that the capture-day audit replaced before publication. No data changed.
+
 ### Metadata - 2026-12-22 - Repository renamed
 - The GitHub repository is now `llms-as-systems-architects`, to match the paper title. It was
   `llm-architects`; that URL, printed in the published article, redirects here. README,
