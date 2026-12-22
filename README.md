@@ -6,10 +6,11 @@
   update the "Repository layout" section and docs/methodology.md in the same commit.
 -->
 
-# llm-architects
+# Large Language Models as Systems Architects
 
 **A controlled comparison of how frontier LLMs design the same hard systems-architecture task.**
-Formerly `llm-architecture-eval` (renamed 2026-09-01; the old GitHub URL redirects).
+Formerly `llm-architects` (renamed 2026-12-22; the old GitHub URL, printed in the published
+article, redirects here).
 
 Around a dozen frontier AI systems are each given one identical, evidence-demanding prompt: *design a 24/7
 autonomous AI development-and-research workstation for a 32 GB Apple M6 Mac mini.* Every response
@@ -91,7 +92,7 @@ verify the input hashes and reproduce the evidence.
 ## Repository layout
 
 ```
-llm-architects/
+llms-as-systems-architects/
 ├── prompts/                     The study instrument (frozen)
 │   ├── prompt-v1.md             Canonical prompt. DO NOT EDIT after freeze.
 │   ├── prompt-v2.md             Paraphrase 1 for prompt-sensitivity testing (RQ6).
