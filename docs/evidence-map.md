@@ -12,7 +12,7 @@ read committed files; none of them scores an answer again.
 | 2 | Options chosen per product axis | `data/decisions-matrix.csv` | `analysis/consensus/consensus-matrix.md`, `analysis/scripts/consensus_split.py` |
 | 3 | The 19 flagged names and their verdicts | `analysis/verification/tool-model-register.md` | Web verification recorded in the register; `analysis/verification/archived-evidence.csv` |
 | 4 | Defects that survive verification | `analysis/verification/tool-model-register.md` | Coded by hand from the register and the captures |
-| 5 | Citations of the five responses that cite | `analysis/citation-audit/meta-llama-4-urls.csv`, `evidence.csv` | `analysis/citation-audit/tally.py` for the Meta row; other rows by hand |
+| 5 | Citations of the five responses that cite | Meta: `analysis/citation-audit/meta-llama-4-urls.csv`, `analysis/citation-audit/evidence.csv`. Others: `data/responses/claude-sonnet-5.md`, `data/responses/perplexity.md`, `data/responses/mistral-large-3.md`, `data/responses/gpt-5.md` | `analysis/citation-audit/tally.py` for the Meta row; the others were tabulated by hand from the captures |
 | 6 | DeepSeek in three modes | `data/responses/deepseek-*.md`, `analysis/scoring/scores-adjudicated-2026-09-01.csv` | `analysis/deepseek-modes.md` |
 | 7 | The four raters and their mean totals | `analysis/scoring/scores-*.csv` | `analysis/scripts/agreement.py`, `sensitivity.py` section D |
 | 8 | Totals, thirds and range across raters | `analysis/scoring/scores-*.csv` | `analysis/scripts/sensitivity.py` section C |

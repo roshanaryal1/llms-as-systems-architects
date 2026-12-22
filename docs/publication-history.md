@@ -1,6 +1,7 @@
 # Publication history
 
-Moved from the README on 22 December 2026, with nothing dropped. The running log is in
+Moved from the README on 22 December 2026. Data collection, verification, scoring by four
+raters, consensus synthesis and publication are all complete. The running log is in
 [`CHANGELOG.md`](../CHANGELOG.md); the replies to reviewers are in
 [`paper/submission/`](../paper/submission/).
 
@@ -28,7 +29,8 @@ The corrections made for the 15 issues are recorded, not hidden:
 - the capture-day audit of all 99 references in one response, in
   [`analysis/citation-audit/`](../analysis/citation-audit/). It replaced an early impression in
   this README that about 60% of them were poor: 2 of the 86 traceable references did not
-  support their claim, and 13 were primary sources;
+  support their claim, 13 were primary sources, and 13 more could not be traced to the capture
+  day;
 - the count of names flagged by the study's own rater, which is 19 in the article. Earlier notes
   say 14.
 

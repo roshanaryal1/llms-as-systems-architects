@@ -1,5 +1,10 @@
 # `data/responses/`
 
+> **Correction, 23 November 2026.** Notes below call about 60% of the `meta-llama-4` references
+> "junk". The capture-day audit in [`analysis/citation-audit/`](../../analysis/citation-audit/criteria.md) replaced that reading: of 86
+> references that could be traced, 2 did not support their claim and 13 were primary sources.
+> The original wording is kept as a record.
+
 One file per run. **Verbatim** model output plus reviewer commentary. 13 base captures from 11
 systems (DeepSeek contributed 3 modes of one base model), plus `prompt-v2`/`v3` paraphrase runs
 for five systems (`<slug>-v2.md` / `<slug>-v3.md`).
