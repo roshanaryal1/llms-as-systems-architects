@@ -8,7 +8,9 @@ All notable changes to the corpus and analysis. Format loosely follows
 ### Metadata - 2026-12-22 - Repository renamed
 - The GitHub repository is now `llms-as-systems-architects`, to match the paper title. It was
   `llm-architects`; that URL, printed in the published article, redirects here. README,
-  `CITATION.cff` and the issue template links are updated. Data and analysis are unchanged.
+  `CITATION.cff` and the issue template links are updated. The attribution line in `LICENSE-DATA`
+  pointed to the older, dead `llm-architecture-eval` address and now names this repository.
+  Data, analysis and licence terms are unchanged.
 
 ### Metadata - 2026-11-26 - ORCID on the citation and the archive
 - `CITATION.cff`: ORCID iD 0009-0001-4758-4977 added to the author in `authors` and
